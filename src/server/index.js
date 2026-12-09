@@ -3,11 +3,21 @@ import cors from 'cors';
 import fs from 'fs';
 
 const app = express();
-const PORT = process.env.PORT||5000;
+const PORT = process.env.PORT || 5000;
 
+const corsOptions = {
+  origin: [
+    'https://riff-link-tawny.vercel.app',
+    'http://localhost:5173'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 200
+};
 
-app.use(cors()); 
-app.use(express.json()); 
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+app.use(express.json());
 
 
 app.get('/api/guitarists', (req, res) => {
