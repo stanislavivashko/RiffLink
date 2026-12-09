@@ -1,0 +1,23 @@
+.btn{
+      display: inline-block;
+ padding: 12px 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4f46e5; /* Основний колір (синьо-фіолетовий) */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3), 
+              0 2px 4px -1px rgba(79, 70, 229, 0.2);
+  transition: all 0.25s ease-in-out;
+  min-width: 120px;
+  margin:5px
+}
+
+.active {
+    background-color: #10b981;
+  transform: translateY(0);
+  box-shadow: 0 2px 4px -1px rgba(79, 70, 229, 0.3);
+}

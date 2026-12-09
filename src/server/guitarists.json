@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Олексій",
+    "genre": "Heavy / Thrash Metal",
+    "rate": 500,
+    "city": "Ужгород",
+    "tuning": "Drop D",
+    "avatar": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4"
+  },
+  {
+    "id": 2,
+    "name": "Макс",
+    "genre": "Indie Rock / Alternative",
+    "rate": 450,
+    "city": "Львів",
+    "tuning": "Standard E",
+    "avatar": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819"
+  },
+  {
+    "id": 3,
+    "name": "Дмитро",
+    "genre": "Progressive / Djent",
+    "rate": 700,
+    "city": "Київ",
+    "tuning": "Drop C",
+    "avatar": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6"
+  },
+  {
+    "id": 4,
+    "name": "Артем",
+    "genre": "Metalcore / Modern Rock",
+    "rate": 600,
+    "city": "Дніпро",
+    "tuning": "Drop B",
+    "avatar": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad"
+  },
+  {
+    "id": 5,
+    "name": "Ігор",
+    "genre": "Grunge / 90s Alt",
+    "rate": 400,
+    "city": "Харків",
+    "tuning": "Half-Step Down",
+    "avatar": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7"
+  },
+  {
+    "id": 6,
+    "name": "Володимир",
+    "genre": "Deathcore / 7-String",
+    "rate": 800,
+    "city": "Одеса",
+    "tuning": "Drop A",
+    "avatar": "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee"
+  },
+  {
+    "id": 7,
+    "name": "Тарас",
+    "genre": "Classic Rock / Blues",
+    "rate": 550,
+    "city": "Івано-Франківськ",
+    "tuning": "Standard E",
+    "avatar": "https://images.unsplash.com/photo-1525201548942-d8732f6617a0"
+  },
+  {
+    "id": 8,
+    "name": "Роман",
+    "genre": "Post-Rock / Ambient",
+    "rate": 500,
+    "city": "Тернопіль",
+    "tuning": "Open D",
+    "avatar": "https://images.unsplash.com/photo-1445307806294-bff7f67ff225"
+  }
+]

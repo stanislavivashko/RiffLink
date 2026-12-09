@@ -1,0 +1,74 @@
+.catalogContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.headerArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.favBtn {
+  background: #1e1e2d;
+  color: #ffffff;
+  border: 1px solid #3b3b54;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.favBtn:hover {
+  background: #28283d;
+  border-color: #525275;
+}
+
+.favBtnActive {
+  background: #7c3aed;
+  border-color: #7c3aed;
+}
+
+.favBtnActive:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+
+.status {
+  text-align: center;
+  padding: 80px 20px;
+  color: #a78bfa;
+  font-size: 1.1rem;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
