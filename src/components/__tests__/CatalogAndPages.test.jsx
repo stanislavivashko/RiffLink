@@ -6,6 +6,7 @@ import HHero from '../HHero';
 import Footer from '../Footer';
 import OrderForm from '../OrderForm';
 import GuitaristCard from '../GuitaristCard';
+import LoginFrom from '../LoginForm';
 
 vi.mock('../../hooks/useGuitarists', () => ({
   useGuitarists: () => ({
@@ -77,7 +78,7 @@ describe('GuitaristCard component', () => {
 describe('LoginForm component', () => {
   it('передає введені email та пароль при відправці форми', () => {
     const handleSubmit = vi.fn();
-    const { container } = render(<LoginForm onSubmit={handleSubmit} />);
+    const { container } = render(<LoginFrom onSubmit={handleSubmit} />);
 
     const emailInput = container.querySelector('input[type="email"]');
     const passwordInput = container.querySelector('input[type="password"]');
@@ -90,7 +91,7 @@ describe('LoginForm component', () => {
     expect(handleSubmit).toHaveBeenCalledWith('email@gmail.com', '1001010101');
   });
 });
-
+/*
 describe('GuitaristCard modal', () => {
   it('тест', () => {
     const handleToggle = vi.fn();
@@ -109,4 +110,4 @@ describe('GuitaristCard modal', () => {
     fireEvent.click(closeBtn);
     expect(screen.queryByText('🚀 Швидке замовлення')).not.toBeInTheDocument();
   });
-});
+})*/

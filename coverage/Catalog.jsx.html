@@ -264,109 +264,109 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import GuitaristCard from './GuitaristCard';
-import { useGuitarists, useGuitaristById } from '../hooks/useGuitarists';
-import styles from './Catalog.module.css';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">  import { useState, useEffect } from 'react';
+  import { useParams, Link } from 'react-router-dom';
+  import GuitaristCard from './GuitaristCard';
+  import { useGuitarists, useGuitaristById } from '../hooks/useGuitarists';
+  import styles from './Catalog.module.css';
 &nbsp;
-export default function Catalog({ searchQuery = '', favorites = [], toggleFavorite }) {
-  const { guitarists = [], loading, error } = useGuitarists();
-  const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
-  const { id } = useParams();
-  const {
-    guitarist: singleGuitarist,
-    loading: singleLoading,
-    error: singleError,
-  } = useGuitaristById(id);
+  export default function Catalog({ searchQuery = '', favorites = [], toggleFavorite }) {
+    const { guitarists = [], loading, error } = useGuitarists();
+    const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
+    const { id } = useParams();
+    const {
+      guitarist: singleGuitarist,
+      loading: singleLoading,
+      error: singleError,
+    } = useGuitaristById(id);
 &nbsp;
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (id) {
-<span class="cstat-no" title="statement not covered" >    return (</span>
-      &lt;div className="login-page-wrapper"&gt;
-        &lt;Link to="/catalog" className="profile-back-btn"&gt;
-          ← Показати всіх гітаристів
-        &lt;/Link&gt;
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (id) {
+<span class="cstat-no" title="statement not covered" >      return (</span>
+        &lt;div className="login-page-wrapper"&gt;
+          &lt;Link to="/catalog" className="profile-back-btn"&gt;
+            ← Показати всіх гітаристів
+          &lt;/Link&gt;
 &nbsp;
-        {singleLoading &amp;&amp; &lt;p className="login-loading-text"&gt;⏳ Пошук гітариста...&lt;/p&gt;}
-        {singleError &amp;&amp; &lt;p className="login-error-text"&gt;{singleError}&lt;/p&gt;}
+          {singleLoading &amp;&amp; &lt;p className="login-loading-text"&gt;⏳ Пошук гітариста...&lt;/p&gt;}
+          {singleError &amp;&amp; &lt;p className="login-error-text"&gt;{singleError}&lt;/p&gt;}
 &nbsp;
-        {singleGuitarist &amp;&amp; !singleLoading &amp;&amp; !singleError &amp;&amp; (
-          &lt;GuitaristCard
-            id={singleGuitarist.id}
-            name={singleGuitarist.name}
-            genre={singleGuitarist.genre}
-            rate={singleGuitarist.rate}
-            city={singleGuitarist.city}
-            tuning={singleGuitarist.tuning}
-            avatar={singleGuitarist.avatar}
-            isFavorite={favorites.includes(singleGuitarist.id)}
-            toggleFavorite={toggleFavorite}
-          /&gt;
-        )}
-      &lt;/div&gt;
-    );
-  }
-&nbsp;
-  const filteredGuitarists = guitarists.filter((g) =&gt; {
-    const query = (searchQuery || '').toLowerCase().trim();
-    const matchesSearch =
-      g.name.toLowerCase().includes(query) ||
-<span class="branch-1 cbranch-no" title="branch not covered" >      g.genre.toLowerCase().includes(query) ||</span>
-<span class="branch-2 cbranch-no" title="branch not covered" >      g.city.toLowerCase().includes(query) ||</span>
-<span class="branch-3 cbranch-no" title="branch not covered" >      g.tuning.toLowerCase().includes(query);</span>
-&nbsp;
-    const matchesFavorites = showOnlyFavorites ? <span class="branch-0 cbranch-no" title="branch not covered" >favorites.includes(g.id) : t</span>rue;
-&nbsp;
-    return matchesSearch &amp;&amp; matchesFavorites;
-  });
-&nbsp;
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (loading) <span class="cstat-no" title="statement not covered" >return &lt;div className={styles.status}&gt;Завантаження...&lt;/div&gt;;</span>
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (error) <span class="cstat-no" title="statement not covered" >return &lt;div className={styles.status}&gt;Помилка: {error}&lt;/div&gt;;</span>
-&nbsp;
-  return (
-    &lt;section className={styles.catalogContainer}&gt;
-      &lt;div className={styles.headerArea}&gt;
-        &lt;div&gt;
-          &lt;h2 className={styles.title}&gt;Каталог сесійних гітаристів&lt;/h2&gt;
-          &lt;p className={styles.subtitle}&gt;Обирай виконавця за строєм гітари, жанром та ставкою&lt;/p&gt;
-        &lt;/div&gt;
-&nbsp;
-        &lt;button
-<span class="fstat-no" title="function not covered" >          onClick={() =&gt; <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s</span>etShowOnlyFavorites((p</span>rev) =&gt; <span class="cstat-no" title="statement not covered" >!prev)</span>}</span>
-          className={`${styles.favBtn} ${showOnlyFavorites ? <span class="branch-0 cbranch-no" title="branch not covered" >styles.favBtnActive : '</span>'}`}
-        &gt;
-          {showOnlyFavorites ? <span class="branch-0 cbranch-no" title="branch not covered" >'Показати всіх гітаристів' : `</span>❤️ Тільки обрані (${favorites.length})`}
-        &lt;/button&gt;
-      &lt;/div&gt;
-&nbsp;
-      {filteredGuitarists.length === 0 ? (
-<span class="branch-0 cbranch-no" title="branch not covered" >        &lt;div className={styles.emptyState}&gt;</span>
-          {showOnlyFavorites
-            ? 'У тебе поки немає обраних гітаристів. Натисни ❤️ на картці, щоб додати!'
-            : `Нікого не знайдено за запитом "${searchQuery}"`}
-        &lt;/div&gt;
-      ) : (
-        &lt;div className={styles.grid}&gt;
-          {filteredGuitarists.map((item) =&gt; (
+          {singleGuitarist &amp;&amp; !singleLoading &amp;&amp; !singleError &amp;&amp; (
             &lt;GuitaristCard
-              key={item.id}
-              {...item}
-              isFavorite={favorites.includes(item.id)}
-<span class="fstat-no" title="function not covered" >              onToggleFavorite={() =&gt; <span class="cstat-no" title="statement not covered" >t</span>oggleFavorite(item.id)}</span>
+              id={singleGuitarist.id}
+              name={singleGuitarist.name}
+              genre={singleGuitarist.genre}
+              rate={singleGuitarist.rate}
+              city={singleGuitarist.city}
+              tuning={singleGuitarist.tuning}
+              avatar={singleGuitarist.avatar}
+              isFavorite={favorites.includes(singleGuitarist.id)}
+              toggleFavorite={toggleFavorite}
             /&gt;
-          ))}
+          )}
         &lt;/div&gt;
-      )}
-    &lt;/section&gt;
-  );
-} </pre></td></tr></table></pre>
+      );
+    }
+&nbsp;
+    const filteredGuitarists = guitarists.filter((g) =&gt; {
+      const query = (searchQuery || '').toLowerCase().trim();
+      const matchesSearch =
+        g.name.toLowerCase().includes(query) ||
+<span class="branch-1 cbranch-no" title="branch not covered" >        g.genre.toLowerCase().includes(query) ||</span>
+<span class="branch-2 cbranch-no" title="branch not covered" >        g.city.toLowerCase().includes(query) ||</span>
+<span class="branch-3 cbranch-no" title="branch not covered" >        g.tuning.toLowerCase().includes(query);</span>
+&nbsp;
+      const matchesFavorites = showOnlyFavorites ? <span class="branch-0 cbranch-no" title="branch not covered" >favorites.includes(g.id) : t</span>rue;
+&nbsp;
+      return matchesSearch &amp;&amp; matchesFavorites;
+    });
+&nbsp;
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (loading) <span class="cstat-no" title="statement not covered" >return &lt;div className={styles.status}&gt;Завантаження...&lt;/div&gt;;</span>
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (error) <span class="cstat-no" title="statement not covered" >return &lt;div className={styles.status}&gt;Помилка: {error}&lt;/div&gt;;</span>
+&nbsp;
+    return (
+      &lt;section className={styles.catalogContainer}&gt;
+        &lt;div className={styles.headerArea}&gt;
+          &lt;div&gt;
+            &lt;h2 className={styles.title}&gt;Каталог сесійних гітаристів&lt;/h2&gt;
+            &lt;p className={styles.subtitle}&gt;Обирай виконавця за строєм гітари, жанром та ставкою&lt;/p&gt;
+          &lt;/div&gt;
+&nbsp;
+          &lt;button
+<span class="fstat-no" title="function not covered" >            onClick={() =&gt; <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s</span>etShowOnlyFavorites((p</span>rev) =&gt; <span class="cstat-no" title="statement not covered" >!prev)</span>}</span>
+            className={`${styles.favBtn} ${showOnlyFavorites ? <span class="branch-0 cbranch-no" title="branch not covered" >styles.favBtnActive : '</span>'}`}
+          &gt;
+            {showOnlyFavorites ? <span class="branch-0 cbranch-no" title="branch not covered" >'Показати всіх гітаристів' : `</span>❤️ Тільки обрані (${favorites.length})`}
+          &lt;/button&gt;
+        &lt;/div&gt;
+&nbsp;
+        {filteredGuitarists.length === 0 ? (
+<span class="branch-0 cbranch-no" title="branch not covered" >          &lt;div className={styles.emptyState}&gt;</span>
+            {showOnlyFavorites
+              ? 'У тебе поки немає обраних гітаристів. Натисни ❤️ на картці, щоб додати!'
+              : `Нікого не знайдено за запитом "${searchQuery}"`}
+          &lt;/div&gt;
+        ) : (
+          &lt;div className={styles.grid}&gt;
+            {filteredGuitarists.map((item) =&gt; (
+              &lt;GuitaristCard
+                key={item.id}
+                {...item}
+                isFavorite={favorites.includes(item.id)}
+<span class="fstat-no" title="function not covered" >                onToggleFavorite={() =&gt; <span class="cstat-no" title="statement not covered" >t</span>oggleFavorite(item.id)}</span>
+              /&gt;
+            ))}
+          &lt;/div&gt;
+        )}
+      &lt;/section&gt;
+    );
+  } </pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-11-29T17:43:18.539Z
+                at 2026-12-09T23:41:33.052Z
             </div>
         <script src="prettify.js"></script>
         <script>
