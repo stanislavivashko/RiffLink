@@ -4,12 +4,12 @@
     const [guitarists, setGuitarists] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
     useEffect(() => {
       const fetchGuitarists = async () => {
         try {
           setLoading(true);
-          const response = await fetch('http://localhost:5000/api/guitarists');
+          const response = await fetch(`${API_URL}/api/guitarists`);
 
           if (!response.ok) {
             throw new Error(`Помилка HTTP: ${response.status}`);
@@ -37,6 +37,7 @@
     const [guitarist, setGuitarist] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
     useEffect(() => {
       if (!id) {
@@ -49,7 +50,7 @@
         setLoading(true);
         setError(null);
         try {
-          const response = await fetch(`http://localhost:5000/api/guitarists/${id}`);
+          const response = await fetch(`${API_URL}/api/guitarists/${id}`);
           if (!response.ok) {
             throw new Error('Гітариста з таким ID не знайдено');
           }
