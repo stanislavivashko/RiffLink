@@ -23,14 +23,14 @@ export default function Footer() {
               📷 Instagram: <span className={styles.highlight}>@rifflink_dev</span>
             </a>
             <a href="mailto:contact@rifflink.com" className={styles.link}>
-              ✉️ Email: <span className={styles.highlight}>contact@rifflink.com</span>
+              ✉️ Email: <span className={styles.highlight}>stas@rifflink.com</span>
             </a>
           </div>
         </div>
       </div>
 
       <div className={styles.bottomBar}>
-        <p>© {new Date().getFullYear()} RiffLink. Усі права захищено.</p>
+        <p>© {new Date().getFullYear()} RiffLink. усьо захищено.</p>
       </div>
     </footer>
   );

@@ -49,6 +49,22 @@ app.post('/api/login', (req, res) => {
   });
 });
 
+/*
+app.post('/api/login',(req,res) =>{
+  try{
+    const {email,password} = req.body
+    if (!email || !password || password.length<3){
+    return res.status(400).json({
+      message:"короче в тебе чувак пароль чота говняний вать пошшта"
+    })}
+    res.status(200).json({email, token: 'fake-jwt-token' })
+  }
+  catch(err){
+    res.status(500).json({message:`певна помилк ${err.message}`})
+  }
+  })
+  */
+
 app.listen(PORT, () => {
   console.log(`Сервер запущено: http://localhost:${PORT}`);
 });

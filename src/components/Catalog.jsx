@@ -62,7 +62,7 @@
         <div className={styles.headerArea}>
           <div>
             <h2 className={styles.title}>Каталог сесійних гітаристів</h2>
-            <p className={styles.subtitle}>Обирай виконавця за строєм гітари, жанром та ставкою</p>
+            <p className={styles.subtitle}>Обирай виконавця за строєм гітари жанром та ставкою</p>
           </div>
 
           <button

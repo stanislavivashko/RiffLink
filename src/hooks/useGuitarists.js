@@ -140,3 +140,36 @@
     }
   }
     */
+
+
+ /* import { useState, useEffect } from 'react';
+export function useDelGuitarist(id){
+    const [guitarists, setGuitarists] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+        try{
+            setLoading(true)
+            setError(null)
+            const deleteGuitarist = async() =>{
+            const response = await fetch(`${API_URL}/api/guitarist/${id}` ,
+                {method:'DELETE',
+                headers:{'Content-Type':'application/json'}, 
+                body:JSON.stringify({id})})
+            if(!response.ok){
+                throw new Error(`в тебе шосб не так з твоїм респонс статусом ${response.status}`)
+            }
+            const data = await response.json()
+            console.log(`гітариста за вказаним ід ${id} видалено`)
+
+        }
+        }
+        catch(err){
+            setError(err.message)
+        }
+        finally{
+            setLoading(false)
+        }
+        
+    return { deleteGuitarist, loading, error }}
+*/

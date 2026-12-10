@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import LoginForm from '../LoginForm';
 
-describe('LoginForm component', () => {
+describe('логінформ компонент', () => {
   it('логін тест', () => {
     const handleSubmit = vi.fn();
     const { container } = render(<LoginForm onSubmit={handleSubmit} />);

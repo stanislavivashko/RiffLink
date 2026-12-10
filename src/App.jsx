@@ -4,6 +4,7 @@ import './App.css';
 import Header from './components/Header';
 import CatalogPage from './pages/CatalogPage';
 import LoginPage from './pages/LoginPage';
+
 import { Routes, Route,useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import Footer from './components/Footer.jsx';
@@ -31,12 +32,14 @@ export default function App() {
         favoritesCount={favorites.length}
         isLoggedIn={Boolean(user)}
         user={user}
+
         onLogout={logout}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
       <Routes>
         <Route path="/" element={<HomePage />} />
+
         <Route
           path="/catalog"
           element={
@@ -58,7 +61,9 @@ export default function App() {
               }
             />
         <Route path="/order" element={<OrderPage />} />
+
         <Route
+
           path="/login"
           element={<LoginPage onLogin={login} loading={loading} error={error} />}
         />

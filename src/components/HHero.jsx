@@ -6,7 +6,7 @@ import styles from './Hero.module.css';
 export default function Hero() {
   const navigate = useNavigate();
   const [isExpanded , setIsExpanded] = useState(false)
-  {/*const [isFaq, setIsFaq]= useState(false)*/}
+  /*const [isFaq, setIsFaq]= useState(false)*/
   return (
     <div className={styles.heroWrapper}>
       <section className={styles.heroMain}>
@@ -22,8 +22,6 @@ export default function Hero() {
             'Шукаєш потужний соло-запил у Drop C чи атмосферний акустичний перебір?...'
           )}
         </p>
-
-        {/* Кнопка розгортання/згортання */}
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}

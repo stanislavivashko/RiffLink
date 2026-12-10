@@ -13,7 +13,7 @@ const mockGuitarist = {
   avatar: 'https://example.com/avatar.jpg',
 };
 
-describe('GuitaristCard component', () => {
+describe('гітаріст карл компонент', () => {
   it('тест гуітаріст кард', () => {
     render(
       <MemoryRouter>

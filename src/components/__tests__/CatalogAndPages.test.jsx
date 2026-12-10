@@ -24,7 +24,7 @@ vi.mock('../../hooks/useGuitarists', () => ({
 }));
 
 describe('інші компоненти додатку', () => {
-  it('рендерить Catalog зі списком гітаристів', () => {
+  it('рендер Catalog зі списком гітаристів', () => {
     render(
       <MemoryRouter>
         <Catalog favorites={[]} toggleFavorite={vi.fn()} />
@@ -46,8 +46,8 @@ describe('інші компоненти додатку', () => {
 });
 
 
-describe('GuitaristCard component', () => {
-  it('викликає onToggleFavorite при кліку на сердечко', () => {
+describe('гітарісткард компонент', () => {
+  it('викликає онтоглфейворіт при кліку на сердечко', () => {
     const handleToggle = vi.fn();
     const mockGuitarist = {
       id: 1,
@@ -75,8 +75,8 @@ describe('GuitaristCard component', () => {
   });
 });
 
-describe('LoginForm component', () => {
-  it('передає введені email та пароль при відправці форми', () => {
+describe('LoginForm логінформ компонент', () => {
+  it('передає введені емейл та пароль при відправці форми', () => {
     const handleSubmit = vi.fn();
     const { container } = render(<LoginFrom onSubmit={handleSubmit} />);
 

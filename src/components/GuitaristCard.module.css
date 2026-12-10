@@ -8,7 +8,7 @@
 }
 
 .imageBox {
-  position: relative; /* Ключовий рядок: тримає absolute-сердечко всередині фото */
+  position: relative; 
   width: 100%;
   height: 180px;
 }

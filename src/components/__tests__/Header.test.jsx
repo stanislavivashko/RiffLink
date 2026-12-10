@@ -3,8 +3,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import Header from '../Header';
 
-describe('Header component', () => {
-  it('показує кнопку Логін, якщо користувач не авторизований', () => {
+describe('хедер компонеент', () => {
+  it('показує кнопку Логін кіть користувач не авторизований', () => {
     render(
       <MemoryRouter>
         <Header isLoggedIn={false} user={null} onLogout={vi.fn()} />
@@ -15,7 +15,7 @@ describe('Header component', () => {
     expect(screen.getByText('Каталог гітаристів')).toBeInTheDocument();
   });
 
-  it('показує пошту користувача та викликає onLogout при натисканні Вийти', () => {
+  it('показує пошту користувача і викликає онлогаут при натисканні Вийти', () => {
     const handleLogout = vi.fn();
     render(
       <MemoryRouter>
