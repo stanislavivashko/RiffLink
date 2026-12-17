@@ -1,10 +1,14 @@
   import { useState, useEffect } from 'react';
 
-  export function useGuitarists() {
+  export function useGuitarists(name,genre) {
     const [guitarists, setGuitarists] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+    
+    
+    
+  
     useEffect(() => {
       const fetchGuitarists = async () => {
         try {
@@ -45,7 +49,7 @@
         setError(null);
         return;
       }
-
+      
       const fetchGuitarist = async () => {
         setLoading(true);
         setError(null);
@@ -69,7 +73,38 @@
     return { guitarist, loading, error };
   }
 
-
+  /*  export function useaddGuitarists(name,genre){
+      const [guitarists, setGuitarists] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState(null);
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+  
+      const addGuitaristFetch = async() =>{
+        try{
+          setLoading(true)
+          const response = await fetch(`${API_URL}/api/guitarists`,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name,genre})
+          })
+          if (!response.ok){
+            throw new Error(`помилка ${response.status}`)
+          }
+          const data = await response.json()
+          setGuitarists(prev => [...prev,data])
+        }
+        catch(err){
+          setError(err.message)
+          throw err
+        }
+        finally{
+          setLoading(false)
+        }
+      }
+      return {guitarists,error,loading,addGuitaristFetch}
+    }
+  */
+  
 
   /* const addGuitarist = async (newGuitarist) => {
     try{

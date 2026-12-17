@@ -75,7 +75,7 @@ describe('гітарісткард компонент', () => {
   });
 });
 
-describe('LoginForm логінформ компонент', () => {
+describe(' логінформ компонент', () => {
   it('передає введені емейл та пароль при відправці форми', () => {
     const handleSubmit = vi.fn();
     const { container } = render(<LoginFrom onSubmit={handleSubmit} />);

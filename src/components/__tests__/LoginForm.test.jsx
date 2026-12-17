@@ -1,6 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import LoginForm from '../LoginForm';
+import GuitaristCard from '../GuitaristCard'
+import { MemoryRouter } from 'react-router-dom';
 
 describe('логінформ компонент', () => {
   it('логін тест', () => {
@@ -20,3 +22,21 @@ describe('логінформ компонент', () => {
 
   
 });
+
+
+/*describe('тест',()=>{
+  it('тест',()=>{
+    const mockGuitarist = {
+      id:1,
+      name:"James HeatField",
+      genre:'Heavy Metal'
+    }
+    handletogle = vi.fn()
+    render(
+      <GuitaristCard {...mockGuitarist} onToggleFavorite={handletogle} isFavorite={true} />
+    )
+    expect(screen.getByTextText('James HeatField')).toBeInTheDocument();
+    
+  })
+})*/
+

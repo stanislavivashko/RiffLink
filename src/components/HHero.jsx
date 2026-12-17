@@ -71,19 +71,19 @@ export default function Hero() {
         
         <div className={styles.featuresGrid}>
           <div className={styles.featureCard}>
-            <div className={styles.iconBox}>🎛️</div>
+            <div className={styles.iconBox}>🎼</div>
             <h3>Студійна якість & DI-треки</h3>
             <p>Отримуй сирі DI-доріжки для власного реампінгу або готові оброблені стеми (WAV 24-bit / 48kHz).</p>
           </div>
 
           <div className={styles.featureCard}>
-            <div className={styles.iconBox}>🎼</div>
+            <div className={styles.iconBox}>♫</div>
             <h3>Будь-які строї та жанри</h3>
             <p>Від класичного Standard E для інді-року до екстремальних Drop A чи Drop F для сучасного дезкору.</p>
           </div>
 
           <div className={styles.featureCard}>
-            <div className={styles.iconBox}>⚡</div>
+            <div className={styles.iconBox}>🗲</div>
             <h3>Прямий зв'язок</h3>
             <p>Обговорюй референси, BPM, детальне звучання комбіка та правки напряму з гітаристом.</p>
           </div>
